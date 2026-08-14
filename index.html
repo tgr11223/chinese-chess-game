@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>楚汉争霸 · 中国象棋</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- 背景粒子层 -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- 顶部标题 -->
+  <header class="game-header">
+    <h1 class="game-title">楚汉争霸</h1>
+    <p class="game-subtitle">中 国 象 棋 · XIANGQI</p>
+  </header>
+
+  <main class="game-main">
+    <!-- 棋盘区 -->
+    <section class="board-wrap">
+      <div class="board-frame">
+        <canvas id="board-canvas"></canvas>
+        <div id="pieces"></div>
+        <!-- 选中提示 -->
+        <div id="move-hints"></div>
+        <!-- 将军警示 -->
+        <div id="check-warning" class="check-warning">将军 !</div>
+      </div>
+      <!-- 底部被吃棋子 -->
+      <div class="captured-row">
+        <div class="captured-group red" id="captured-red"></div>
+        <div class="captured-label">战利品</div>
+        <div class="captured-group black" id="captured-black"></div>
+      </div>
+    </section>
+
+    <!-- 侧边控制面板 -->
+    <aside class="side-panel">
+      <div class="status-card">
+        <div class="turn-indicator">
+          <span class="turn-dot" id="turn-dot"></span>
+          <span id="turn-text">红方先行</span>
+        </div>
+        <div class="status-text" id="status-text">轮到你行棋</div>
+      </div>
+
+      <div class="panel-section">
+        <h3>对弈设置</h3>
+        <div class="btn-group">
+          <button id="btn-vs-ai" class="btn active">人机对战</button>
+          <button id="btn-vs-human" class="btn">双人对战</button>
+        </div>
+        <div class="btn-group">
+          <button data-depth="1" class="btn btn-sm depth-btn">简单</button>
+          <button data-depth="2" class="btn btn-sm depth-btn active">中等</button>
+          <button data-depth="3" class="btn btn-sm depth-btn">困难</button>
+        </div>
+        <div class="btn-group">
+          <button id="btn-side-red" class="btn btn-sm active">执红</button>
+          <button id="btn-side-black" class="btn btn-sm">执黑</button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h3>操作</h3>
+        <div class="btn-group">
+          <button id="btn-undo" class="btn">悔棋</button>
+          <button id="btn-restart" class="btn">新开一局</button>
+        </div>
+      </div>
+
+      <div class="panel-section move-list-section">
+        <h3>走法记录</h3>
+        <div id="move-list" class="move-list"></div>
+      </div>
+
+      <div class="panel-section tips">
+        <h3>小贴士</h3>
+        <p>点击己方棋子选中，再点击目标格落子。马走日 · 象走田 · 车炮直线 · 兵卒勇往直前。</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 全屏特效层 -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- 胜利弹窗 -->
+  <div id="victory-overlay" class="overlay hidden">
+    <div class="victory-card">
+      <h2 id="victory-title">你赢了！</h2>
+      <p id="victory-desc">将死对手，恭喜取胜</p>
+      <button id="btn-again" class="btn big">再来一局</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

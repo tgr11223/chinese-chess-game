@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+coverage/
+
+# 日志与调试临时文件
+*.txt
+*.log
+debug*.mjs
+verify*.mjs
+test_*.mjs
+step_*.mjs
+multi_*.mjs
+inspect*.mjs
+
+# 编辑器
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
